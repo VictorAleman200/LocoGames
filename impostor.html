@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142b29">
+  <title>Descubre al Impostor · LocoGames</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/impostor.css">
+</head>
+<body>
+<main class="app game-app">
+  <div class="snow" aria-hidden="true"></div>
+  <div class="game-shell">
+    <header class="game-header">
+      <button id="back" class="back-button" type="button" aria-label="Volver al menú">‹</button>
+      <div class="wordmark">Loco<span>Games</span></div>
+      <span class="badge">NOCHEBUENA</span>
+    </header>
+    <section id="setup" class="game-screen">
+      <div class="game-illustration" aria-hidden="true">🎭</div>
+      <div class="eyebrow">Minijuego</div>
+      <h1>Descubre al Impostor</h1>
+      <p class="intro">Da pistas sobre tu palabra y descubre quién tiene una diferente.</p>
+      <form id="settings" class="panel">
+        <h2>Configurar partida</h2>
+        <p class="muted">Elige cuántas personas jugarán en cada equipo.</p>
+        <div class="counter-row">
+          <label for="innocents">Inocentes</label>
+          <div class="counter">
+            <button type="button" data-counter="innocents" data-step="-1" aria-label="Quitar inocente">−</button>
+            <input id="innocents" type="number" min="1" max="50" value="3" required>
+            <button type="button" data-counter="innocents" data-step="1" aria-label="Añadir inocente">+</button>
+          </div>
+        </div>
+        <div class="counter-row">
+          <label for="impostors">Impostores</label>
+          <div class="counter">
+            <button type="button" data-counter="impostors" data-step="-1" aria-label="Quitar impostor">−</button>
+            <input id="impostors" type="number" min="1" max="50" value="1" required>
+            <button type="button" data-counter="impostors" data-step="1" aria-label="Añadir impostor">+</button>
+          </div>
+        </div>
+        <p id="total" class="total" aria-live="polite">4 jugadores</p>
+        <button class="primary" type="submit">Jugar</button>
+      </form>
+      <details class="rules"><summary>¿Cómo se juega?</summary>
+        <p>Pasa el teléfono para que cada persona vea su palabra en privado. Después, por turnos, digan una palabra relacionada sin revelar la original. Conversen y descubran quién podría tener la palabra diferente. Pueden continuar con otra ronda o terminar y ver las palabras.</p>
+      </details>
+    </section>
+    <section id="handoff" class="game-screen stage" hidden>
+      <div class="eyebrow" id="handoff-round"></div>
+      <div class="stage-icon" aria-hidden="true">📱</div>
+      <h1 id="player-title" tabindex="-1">Jugador 1</h1>
+      <p class="intro">Pasa el teléfono a esta persona. Cuando esté lista, puede mostrar su palabra.</p>
+      <button id="reveal" class="primary" type="button">Mostrar palabra</button>
+      <div class="progress" id="progress" aria-label="Progreso de jugadores"></div>
+    </section>
+    <section id="word-screen" class="game-screen stage" hidden>
+      <div class="eyebrow" id="word-player"></div>
+      <div class="word-panel">
+        <p class="muted">Tu palabra es</p>
+        <h1 id="secret-word" tabindex="-1"></h1>
+      </div>
+      <p class="intro">Memorízala y ocúltala antes de pasar el teléfono.</p>
+      <button id="hide-word" class="primary" type="button">Ocultar y continuar</button>
+    </section>
+    <section id="round-end" class="game-screen stage" hidden>
+      <div class="eyebrow" id="end-round"></div>
+      <div class="stage-icon" aria-hidden="true">✦</div>
+      <h1 tabindex="-1">Terminar juego</h1>
+      <p class="intro">Todos tienen su palabra. Digan sus pistas por turnos y traten de descubrir al impostor. Cuando estén listos, continúen o terminen la partida.</p>
+      <button id="continue" class="primary" type="button">Continuar</button>
+      <button id="finish" class="secondary" type="button">Terminar</button>
+    </section>
+    <section id="results" class="game-screen" hidden>
+      <div class="eyebrow">Partida finalizada</div>
+      <h1 tabindex="-1">Palabras de las rondas</h1>
+      <p class="intro">Estas fueron las palabras de cada ronda.</p>
+      <div id="history" class="history"></div>
+      <button id="restart" class="primary" type="button">Nueva partida</button>
+      <a class="secondary link-button" href="index.html">Menú principal</a>
+    </section>
+  </div>
+</main>
+<script src="js/palabras.js"></script>
+<script src="js/impostor.js"></script>
+</body>
+</html>

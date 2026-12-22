@@ -1,0 +1,28 @@
+// Cada pareja comparte una temática. Se elige al azar cuál recibe cada equipo.
+const parejasDePalabras = [
+  ["Pizza", "Hamburguesa"], ["Taco", "Burrito"],
+  ["Chocolate", "Caramelo"], ["Galleta", "Pastel"],
+  ["Café", "Chocolate caliente"], ["Manzana", "Pera"],
+  ["Fresa", "Frambuesa"], ["Arroz", "Pasta"],
+  ["Helado", "Nieve de limón"], ["Pan dulce", "Dona"],
+  ["Tamales", "Enchiladas"], ["Pozole", "Caldo"],
+  ["Árbol de Navidad", "Corona navideña"], ["Regalo", "Tarjeta navideña"],
+  ["Santa Claus", "Reyes Magos"], ["Campana", "Cascabel"],
+  ["Villancico", "Canción de Navidad"], ["Esfera", "Guirnalda"],
+  ["Muñeco de nieve", "Ángel de nieve"], ["Chimenea", "Fogata"],
+  ["Perro", "Gato"], ["Conejo", "Hamster"],
+  ["León", "Tigre"], ["Delfín", "Ballena"],
+  ["Águila", "Halcón"], ["Mariposa", "Abeja"],
+  ["Caballo", "Burro"], ["Tortuga", "Cocodrilo"],
+  ["Playa", "Piscina"], ["Montaña", "Volcán"],
+  ["Bosque", "Selva"], ["Lago", "Río"],
+  ["Lluvia", "Nieve"], ["Sol", "Luna"],
+  ["Avión", "Helicóptero"], ["Tren", "Metro"],
+  ["Bicicleta", "Patineta"], ["Coche", "Camioneta"],
+  ["Fútbol", "Baloncesto"], ["Tenis", "Voleibol"],
+  ["Ajedrez", "Damas"], ["Guitarra", "Piano"],
+  ["Tambor", "Trompeta"], ["Cine", "Teatro"],
+  ["Libro", "Cómic"], ["Película", "Serie"],
+  ["Lápiz", "Bolígrafo"], ["Mochila", "Maleta"],
+  ["Silla", "Sofá"], ["Reloj", "Calendario"]
+];
