@@ -49,9 +49,16 @@
     </section>
     <section id="selection" class="dict-screen centered" hidden>
       <div class="eyebrow">Nueva ronda</div>
-      <div class="selection-wheel" aria-hidden="true">✦</div>
-      <h1>Eligiendo temática</h1>
-      <p class="intro">La ruleta está en marcha…</p>
+      <div id="spinning-topic" class="selection-step">
+        <div class="selection-wheel" aria-hidden="true">✦</div>
+        <h1>Eligiendo temática</h1>
+        <p class="intro">La ruleta está en marcha…</p>
+      </div>
+      <div id="revealed-topic" class="topic-reveal" aria-live="polite" hidden>
+        <p class="eyebrow">La temática es</p>
+        <h1 id="selected-topic"></h1>
+        <p class="intro">¡Prepárense para jugar!</p>
+      </div>
     </section>
     <section id="ready" class="dict-screen centered" hidden>
       <div class="eyebrow" id="ready-round"></div>

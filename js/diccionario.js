@@ -50,9 +50,17 @@ function newRound() {
   game.letters = shuffled(alphabet);
   game.used = 0;
   game.current = 0;
+  element("spinning-topic").hidden = false;
+  element("revealed-topic").hidden = true;
+  element("selected-topic").textContent = "";
   screen("selection");
-  const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 150 : 1700;
-  game.selectionTimer = setTimeout(() => showReady(), delay);
+  const spinTime = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 150 : 1700;
+  game.selectionTimer = setTimeout(() => {
+    element("spinning-topic").hidden = true;
+    element("selected-topic").textContent = game.topic;
+    element("revealed-topic").hidden = false;
+    game.selectionTimer = setTimeout(() => showReady(), 2200);
+  }, spinTime);
 }
 
 function showReady(message) {

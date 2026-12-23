@@ -50,6 +50,17 @@
   color:var(--gold); font-size:48px; margin:25px; animation:spin 1.7s ease-out;
 }
 @keyframes spin { from { transform:rotate(0); } to { transform:rotate(1440deg); } }
+.selection-step,.topic-reveal { width:100%; }
+.selection-wheel { margin:25px auto; }
+.topic-reveal {
+  padding:26px 12px; border:1px solid #efbe7066; border-radius:22px;
+  background:linear-gradient(145deg,#74303a,#392a30);
+}
+.topic-reveal h1 {
+  font-size:clamp(38px,11vw,54px); color:var(--gold); overflow-wrap:anywhere;
+  margin:14px 0; line-height:1.05;
+}
+.topic-reveal .intro { margin:12px 0 0; }
 .topic-chip {
   display:inline-block; color:var(--gold); border:1px solid #efbe7066;
   border-radius:25px; padding:8px 14px; font-size:15px; margin:12px 0;
