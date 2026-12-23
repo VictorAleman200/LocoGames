@@ -1,0 +1,46 @@
+[hidden] { display:none !important; }
+.who-shell { position:relative; padding:24px 22px 32px; }
+.who-header { display:flex; align-items:center; gap:10px; }
+.who-header .badge { margin-left:auto; }
+.back-link {
+  display:grid; place-items:center; width:42px; height:42px; border-radius:50%;
+  border:1px solid #efbe7066; background:#10241f; color:var(--cream);
+  text-decoration:none; font-size:30px; line-height:1;
+}
+.who-content { text-align:center; padding-top:26px; }
+.who-content h1 { font:bold 42px/1.1 Georgia,serif; letter-spacing:-2px; margin:8px 0; }
+.who-intro { color:var(--muted); font-size:15px; line-height:1.5; margin:10px auto 16px; max-width:350px; }
+.wheel-area { position:relative; width:206px; height:206px; margin:20px auto; }
+.wheel {
+  width:100%; height:100%; border-radius:50%; border:7px solid var(--gold);
+  background:repeating-conic-gradient(#9e3940 0deg 45deg,#37634d 45deg 90deg);
+  box-shadow:0 0 0 3px #785635,0 10px 28px #091b1688,inset 0 0 0 3px #ffe0a477;
+  display:grid; place-items:center; transition:transform 2.8s cubic-bezier(.12,.7,.12,1);
+}
+.wheel span {
+  display:grid; place-items:center; width:54px; height:54px; border-radius:50%;
+  border:2px solid #ffe1a4; background:#263e33; color:var(--gold); font-size:30px;
+}
+.wheel-pointer {
+  position:absolute; top:-7px; left:calc(50% - 10px); z-index:2;
+  width:20px; height:25px; background:#ffe0a4; clip-path:polygon(0 0,100% 0,50% 100%);
+}
+.character-panel {
+  border:1px solid #efbe7066; border-radius:20px; padding:17px 12px;
+  background:linear-gradient(145deg,#74303a,#392a30); min-height:118px;
+}
+.character-panel p { margin:4px 0; color:var(--muted); font-size:14px; }
+.character-panel h2 { margin:6px 0; font:bold 27px/1.15 Georgia,serif; color:var(--gold); overflow-wrap:anywhere; }
+.start-button,.new-button {
+  width:100%; min-height:48px; border-radius:15px; font-weight:750; margin-top:14px; padding:12px;
+}
+.start-button { background:var(--gold); color:#302318; border:1px solid #ffd89a; }
+.start-button:disabled { opacity:.55; cursor:default; }
+.new-button { background:#18342c; color:var(--cream); border:1px solid #efbe7066; }
+.who-rules { text-align:left; margin:19px 0 0; color:var(--gold); font-size:15px; }
+.who-rules summary { cursor:pointer; }
+.who-rules p { color:var(--muted); line-height:1.5; }
+.menu-link { display:inline-block; color:var(--muted); margin-top:15px; font-size:14px; }
+@media(prefers-reduced-motion:reduce) {
+  .wheel { transition:none; }
+}

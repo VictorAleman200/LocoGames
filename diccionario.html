@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142b29">
+  <title>Diccionario del Mundo · LocoGames</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/diccionario.css">
+</head>
+<body>
+<main class="app">
+  <div class="snow" aria-hidden="true"></div>
+  <div class="dict-shell">
+    <header class="dict-header">
+      <a class="back-link" href="index.html" id="home" aria-label="Volver al menú principal">‹</a>
+      <div class="wordmark">Loco<span>Games</span></div>
+      <span class="badge">NOCHEBUENA</span>
+    </header>
+    <section id="setup" class="dict-screen">
+      <div class="dict-icon" aria-hidden="true">📖</div>
+      <div class="eyebrow">Minijuego</div>
+      <h1>Diccionario del Mundo</h1>
+      <p class="intro">Una temática, una letra y pocos segundos para encontrar una palabra.</p>
+      <form id="settings" class="dict-panel">
+        <h2>Configurar partida</h2>
+        <div class="field">
+          <label for="players">Cantidad de jugadores</label>
+          <div class="stepper">
+            <button type="button" data-for="players" data-step="-1" aria-label="Quitar jugador">−</button>
+            <input id="players" type="number" min="2" max="50" value="4" required>
+            <button type="button" data-for="players" data-step="1" aria-label="Añadir jugador">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="seconds">Tiempo por turno</label>
+          <div class="stepper">
+            <button type="button" data-for="seconds" data-step="-1" aria-label="Reducir tiempo">−</button>
+            <input id="seconds" type="number" min="5" max="120" value="15" required>
+            <button type="button" data-for="seconds" data-step="1" aria-label="Aumentar tiempo">+</button>
+          </div>
+          <small>Segundos</small>
+        </div>
+        <button class="gold-button" type="submit">Jugar</button>
+      </form>
+      <details class="rules"><summary>¿Cómo se juega?</summary>
+        <p>En cada turno aparece una letra. Di una palabra de la temática que empiece con esa letra y pulsa «Respondí» antes de que termine el tiempo. Si se acaba el tiempo, quedas eliminado. Las letras no se repiten. La ronda termina al usar todas las letras o cuando queda una persona.</p>
+      </details>
+    </section>
+    <section id="selection" class="dict-screen centered" hidden>
+      <div class="eyebrow">Nueva ronda</div>
+      <div class="selection-wheel" aria-hidden="true">✦</div>
+      <h1>Eligiendo temática</h1>
+      <p class="intro">La ruleta está en marcha…</p>
+    </section>
+    <section id="ready" class="dict-screen centered" hidden>
+      <div class="eyebrow" id="ready-round"></div>
+      <div class="topic-chip" id="ready-topic"></div>
+      <div class="dict-icon" aria-hidden="true">🎲</div>
+      <h1 id="ready-player"></h1>
+      <p class="intro" id="ready-message">Pasa el teléfono al siguiente jugador. El tiempo empezará cuando pulse el botón.</p>
+      <button class="gold-button" id="begin-turn" type="button">Mostrar letra e iniciar</button>
+      <p class="muted-line" id="remaining"></p>
+    </section>
+    <section id="turn" class="dict-screen centered" hidden>
+      <div class="eyebrow" id="turn-player"></div>
+      <div class="topic-chip" id="turn-topic"></div>
+      <div class="letter-card"><span>Tu letra</span><strong id="letter"></strong></div>
+      <div class="timer" role="timer" aria-label="Tiempo restante">
+        <span id="time-left"></span><small>segundos</small>
+      </div>
+      <div class="time-track" aria-hidden="true"><i id="time-bar"></i></div>
+      <p class="intro">Di una palabra de la temática y pulsa antes de que termine el tiempo.</p>
+      <button class="gold-button" id="answered" type="button">Respondí</button>
+    </section>
+    <section id="end" class="dict-screen centered" hidden>
+      <div class="eyebrow">Ronda finalizada</div>
+      <div class="dict-icon" aria-hidden="true">🏆</div>
+      <h1 id="end-title"></h1>
+      <p class="intro" id="end-description"></p>
+      <div class="dict-panel summary" id="summary"></div>
+      <button class="gold-button" id="next-round" type="button">Continuar con otra ronda</button>
+      <button class="outline-button" id="game-menu" type="button">Volver al menú del juego</button>
+      <a class="main-menu" href="index.html">Menú principal</a>
+    </section>
+    <details class="music-panel">
+      <summary>♫ Música de fondo</summary>
+      <label class="music-toggle"><input id="music-on" type="checkbox"> Activar música</label>
+      <label class="file-label" for="music-track">Pista de fondo</label>
+      <select id="music-track"></select>
+      <p class="muted-line" id="music-status" aria-live="polite">La música puede iniciarse al jugar.</p>
+    </details>
+  </div>
+</main>
+<script src="js/pistas.js"></script>
+<script src="js/musica.js"></script>
+<script src="js/diccionario.js"></script>
+</body>
+</html>

@@ -68,6 +68,18 @@
 .history-item h2 { color:var(--gold); font-size:20px; }
 .history-item p { margin:7px 0 0; line-height:1.5; }
 .history-item span { color:var(--muted); }
+.winner-picker {
+  width:100%; margin:0 0 20px; padding:14px; border:1px solid #efbe7066;
+  border-radius:16px; text-align:left; background:#10241fbb;
+}
+.winner-picker legend { color:var(--gold); font-weight:700; padding:0 5px; }
+.winner-picker label {
+  display:flex; align-items:center; gap:10px; padding:11px 8px;
+  border-radius:10px; cursor:pointer;
+}
+.winner-picker label:has(input:checked) { background:#efbe7022; }
+.winner-picker input { accent-color:var(--gold); width:19px; height:19px; }
+button:disabled { opacity:.45; cursor:default; }
 @media(max-width:360px) {
   .game-shell { padding:18px 15px 25px; }
   .game-screen h1 { font-size:30px; }

@@ -69,7 +69,12 @@
       <div class="eyebrow" id="end-round"></div>
       <div class="stage-icon" aria-hidden="true">✦</div>
       <h1 tabindex="-1">Terminar juego</h1>
-      <p class="intro">Todos tienen su palabra. Digan sus pistas por turnos y traten de descubrir al impostor. Cuando estén listos, continúen o terminen la partida.</p>
+      <p class="intro">Todos tienen su palabra. Digan sus pistas por turnos y traten de descubrir al impostor. Al terminar, indiquen quién ganó la ronda.</p>
+      <fieldset class="winner-picker">
+        <legend>¿Quién ganó esta ronda?</legend>
+        <label><input type="radio" name="winner" value="innocents"> Inocentes</label>
+        <label><input type="radio" name="winner" value="impostors"> Impostores</label>
+      </fieldset>
       <button id="continue" class="primary" type="button">Continuar</button>
       <button id="finish" class="secondary" type="button">Terminar</button>
     </section>

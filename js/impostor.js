@@ -61,14 +61,34 @@ function showHandoff() {
 
 function startRound() {
   const [innocent, impostor] = nextPair();
-  state.rounds.push({ innocent, impostor });
   state.words = shuffle([
     ...Array(state.innocents).fill(innocent),
     ...Array(state.impostors).fill(impostor)
   ]);
+  const impostorPlayers = state.words
+    .map((word, index) => word === impostor ? index + 1 : null)
+    .filter(number => number !== null);
+  state.rounds.push({ innocent, impostor, impostorPlayers, winner: null });
+  document.querySelectorAll('input[name="winner"]').forEach(input => { input.checked = false; });
+  setRoundActions(false);
   state.turn = 0;
   showHandoff();
 }
+
+function setRoundActions(enabled) {
+  byId("continue").disabled = !enabled;
+  byId("finish").disabled = !enabled;
+}
+
+document.querySelectorAll('input[name="winner"]').forEach(input => {
+  input.addEventListener("change", () => {
+    const round = state.rounds[state.rounds.length - 1];
+    if (round && input.checked) {
+      round.winner = input.value;
+      setRoundActions(true);
+    }
+  });
+});
 
 byId("settings").addEventListener("submit", event => {
   event.preventDefault();
@@ -103,8 +123,11 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden && !byId("word-screen").hidden) showHandoff();
 });
 
-byId("continue").addEventListener("click", startRound);
+byId("continue").addEventListener("click", () => {
+  if (state.rounds[state.rounds.length - 1]?.winner) startRound();
+});
 byId("finish").addEventListener("click", () => {
+  if (!state.rounds[state.rounds.length - 1]?.winner) return;
   const history = byId("history");
   history.replaceChildren();
   state.rounds.forEach((round, index) => {
@@ -117,9 +140,18 @@ byId("finish").addEventListener("click", () => {
       const line = document.createElement("p");
       const name = document.createElement("span");
       name.textContent = label + ": ";
-      line.append(name, document.createTextNode(word));
+      const players = label === "Impostores"
+        ? " · " + (round.impostorPlayers.length === 1 ? "Jugador " : "Jugadores ") +
+          round.impostorPlayers.map(number => "#" + number).join(", ")
+        : "";
+      line.append(name, document.createTextNode(word + players));
       item.append(line);
     });
+    const winner = document.createElement("p");
+    const winnerLabel = document.createElement("span");
+    winnerLabel.textContent = "Ganador: ";
+    winner.append(winnerLabel, document.createTextNode(round.winner === "innocents" ? "Inocentes" : "Impostores"));
+    item.append(winner);
     history.append(item);
   });
   state.words = [];

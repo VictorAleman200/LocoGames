@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142b29">
+  <title>¿Quién soy? · LocoGames</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/quien-soy.css">
+</head>
+<body>
+<main class="app">
+  <div class="snow" aria-hidden="true"></div>
+  <div class="who-shell">
+    <header class="who-header">
+      <a class="back-link" href="index.html" aria-label="Volver al menú">‹</a>
+      <div class="wordmark">Loco<span>Games</span></div>
+      <span class="badge">NOCHEBUENA</span>
+    </header>
+    <section class="who-content">
+      <div class="eyebrow">Minijuego · Cine</div>
+      <h1>¿Quién soy?</h1>
+      <p class="who-intro">Un personaje secreto, preguntas de sí o no y una oportunidad de acertar.</p>
+      <div class="wheel-area" aria-hidden="true">
+        <div class="wheel-pointer"></div>
+        <div class="wheel" id="wheel"><span>✦</span></div>
+      </div>
+      <div class="character-panel" aria-live="polite" aria-atomic="true">
+        <p id="character-label">Personaje secreto</p>
+        <h2 id="character-name">¿Quién tocará?</h2>
+        <p id="movie-title">Inicia el juego para elegir</p>
+      </div>
+      <button class="start-button" id="start" type="button">Iniciar juego</button>
+      <button class="new-button" id="new-character" type="button" hidden>Elegir otro personaje</button>
+      <details class="who-rules">
+        <summary>¿Cómo se juega?</summary>
+        <p>Una persona sostiene el teléfono y responde como el personaje que aparece. Los demás preguntan por turnos y solo reciben respuestas de sí o no. Cuando alguien crea saberlo, puede decir su respuesta. Si acierta, gana. Si falla, pierde.</p>
+      </details>
+      <a class="menu-link" href="index.html">Volver al menú</a>
+    </section>
+  </div>
+</main>
+<script src="js/personajes.js"></script>
+<script src="js/quien-soy.js"></script>
+</body>
+</html>
