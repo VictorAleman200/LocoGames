@@ -1,6 +1,6 @@
 const element = id => document.getElementById(id);
 const screens = ["setup", "selection", "ready", "turn", "end"];
-const alphabet = [..."ABCDEFGHIJKLMNÑOPQRSTUVWXYZ"];
+const alphabet = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
 const topics = [
   "Animales", "Comidas", "Países y ciudades", "Objetos de la casa",
   "Nombres de personas", "Películas y series", "Deportes", "Profesiones",
