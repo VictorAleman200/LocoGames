@@ -3,10 +3,11 @@ const screens = ["setup", "selection", "ready", "turn", "end"];
 const alphabet = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
 const topics = [
   "Animales", "Comidas", "Países y ciudades", "Objetos de la casa",
-  "Nombres de personas", "Películas y series", "Deportes", "Profesiones",
+  "Nombres de personas", "Películas", "Series", "Deportes", "Profesiones",
   "Plantas y flores", "Ropa y accesorios", "Medios de transporte",
-  "Instrumentos musicales", "Personajes de ficción", "Palabras del español",
-  "Lugares del mundo", "Comida y bebida"
+  "Instrumentos musicales", "Personajes de ficción", "Tecnología", "Cosas del colegio", "Juguetes y juegos",
+  "Lugares del mundo", "Comida y bebida", "Cosas del espacio", "Cosas del mar", "Cosas de la naturaleza", "Cosas de la ciudad",
+  "Cosas del cuerpo humano", "Cosas de la historia", "Cosas de la ciencia", "Cosas de la cultura popular", 
 ];
 const game = {
   players: [], seconds: 15, topic: "", letters: [], used: 0,

@@ -80,6 +80,26 @@
 .winner-picker label:has(input:checked) { background:#efbe7022; }
 .winner-picker input { accent-color:var(--gold); width:19px; height:19px; }
 button:disabled { opacity:.45; cursor:default; }
+.vote-note,.vote-message { color:var(--muted); font-size:14px; line-height:1.5; }
+.vote-message:not(:empty) { color:var(--gold); padding:10px; border:1px solid #efbe7055; border-radius:12px; }
+.vote-list { display:grid; gap:10px; margin:14px 0; }
+.vote-row {
+  padding:13px; border:1px solid #efbe7044; border-radius:16px; background:#10241fbb;
+}
+.vote-row h2 { margin:0 0 9px; font:bold 20px Georgia,serif; }
+.vote-boxes { display:flex; flex-wrap:wrap; gap:7px; }
+.vote-box {
+  display:flex; align-items:center; gap:4px; padding:5px 8px; min-height:36px;
+  border:1px solid #efbe7044; border-radius:9px; color:var(--cream); font-size:13px;
+}
+.vote-box:has(input:checked) { background:#efbe7033; border-color:var(--gold); }
+.vote-box input { width:17px; height:17px; accent-color:var(--gold); margin:0; }
+.vote-row.ineligible { opacity:.55; }
+.vote-result-banner {
+  text-align:center; padding:20px 14px; margin-bottom:20px;
+  border:1px solid #efbe7066; border-radius:20px;
+  background:linear-gradient(145deg,#74303a,#392a30);
+}
 @media(max-width:360px) {
   .game-shell { padding:18px 15px 25px; }
   .game-screen h1 { font-size:30px; }

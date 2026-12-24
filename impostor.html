@@ -45,7 +45,7 @@
         <button class="primary" type="submit">Jugar</button>
       </form>
       <details class="rules"><summary>¿Cómo se juega?</summary>
-        <p>Pasa el teléfono para que cada persona vea su palabra en privado. Después, por turnos, digan una palabra relacionada sin revelar la original. Conversen y descubran quién podría tener la palabra diferente. Pueden continuar con otra ronda o terminar y ver las palabras.</p>
+        <p>Pasa el teléfono para que cada persona vea su palabra en privado. Después, por turnos, digan una palabra relacionada sin revelar la original. Conversen y voten por quien sospechen. La persona más votada será eliminada de la ronda y se mostrará su equipo.</p>
       </details>
     </section>
     <section id="handoff" class="game-screen stage" hidden>
@@ -65,17 +65,27 @@
       <p class="intro">Memorízala y ocúltala antes de pasar el teléfono.</p>
       <button id="hide-word" class="primary" type="button">Ocultar y continuar</button>
     </section>
-    <section id="round-end" class="game-screen stage" hidden>
+    <section id="round-end" class="game-screen" hidden>
       <div class="eyebrow" id="end-round"></div>
-      <div class="stage-icon" aria-hidden="true">✦</div>
-      <h1 tabindex="-1">Terminar juego</h1>
-      <p class="intro">Todos tienen su palabra. Digan sus pistas por turnos y traten de descubrir al impostor. Al terminar, indiquen quién ganó la ronda.</p>
-      <fieldset class="winner-picker">
-        <legend>¿Quién ganó esta ronda?</legend>
-        <label><input type="radio" name="winner" value="innocents"> Inocentes</label>
-        <label><input type="radio" name="winner" value="impostors"> Impostores</label>
-      </fieldset>
-      <button id="continue" class="primary" type="button">Continuar</button>
+      <h1>Votación</h1>
+      <p class="intro">Después de compartir sus pistas, cada jugador marca una casilla con su número en la persona que sospecha.</p>
+      <div id="vote-panel">
+        <p class="vote-note">Cada número representa un votante. Cada persona puede emitir un voto.</p>
+        <p id="vote-message" class="vote-message" aria-live="polite"></p>
+        <div id="vote-list" class="vote-list"></div>
+        <p id="vote-count" class="total" aria-live="polite"></p>
+        <button id="close-vote" class="primary" type="button" disabled>Finalizar votación</button>
+      </div>
+    </section>
+    <section id="vote-result" class="game-screen" hidden>
+      <div class="vote-result-banner" aria-live="polite">
+        <div class="eyebrow" id="vote-round"></div>
+        <h1 id="eliminated-player"></h1>
+        <p class="intro" id="eliminated-role"></p>
+        <p class="muted" id="eliminated-votes"></p>
+      </div>
+      <div id="revote-host"></div>
+      <button id="continue" class="primary" type="button">Continuar a otra ronda</button>
       <button id="finish" class="secondary" type="button">Terminar</button>
     </section>
     <section id="results" class="game-screen" hidden>
