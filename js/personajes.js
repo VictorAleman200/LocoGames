@@ -1,17 +1,5 @@
 // Nombre del personaje y película de referencia.
 const personajesDePeliculas = [
-  ["Harry Potter", "Harry Potter y la piedra filosofal"],
-  ["Hermione Granger", "Harry Potter y la piedra filosofal"],
-  ["Ron Weasley", "Harry Potter y la piedra filosofal"],
-  ["Lord Voldemort", "Harry Potter y las reliquias de la Muerte"],
-  ["Albus Dumbledore", "Harry Potter y la piedra filosofal"],
-  ["Hagrid", "Harry Potter y la piedra filosofal"],
-  ["Dobby", "Harry Potter y la cámara secreta"],
-  ["Frodo Bolsón", "El Señor de los Anillos"],
-  ["Gandalf", "El Señor de los Anillos"],
-  ["Gollum", "El Señor de los Anillos"],
-  ["Aragorn", "El Señor de los Anillos"],
-  ["Legolas", "El Señor de los Anillos"],
   ["Luke Skywalker", "Star Wars"],
   ["Princesa Leia", "Star Wars"],
   ["Darth Vader", "Star Wars"],
@@ -99,7 +87,6 @@ const personajesDePeliculas = [
   ["Kevin McCallister", "Mi pobre angelito"],
   ["El Grinch", "El Grinch"],
   ["Jack Skellington", "El extraño mundo de Jack"],
-  ["El joven manos de tijera", "El joven manos de tijera"],
   ["Indiana Jones", "Indiana Jones"],
   ["Marty McFly", "Volver al futuro"],
   ["Doc Brown", "Volver al futuro"],
@@ -110,9 +97,4 @@ const personajesDePeliculas = [
   ["Mario", "Super Mario Bros. La película"],
   ["Princesa Peach", "Super Mario Bros. La película"],
   ["Bowser", "Super Mario Bros. La película"],
-  ["Pikachu", "Pokémon: Detective Pikachu"],
-  ["Totoro", "Mi vecino Totoro"],
-  ["Chihiro", "El viaje de Chihiro"],
-  ["Haku", "El viaje de Chihiro"],
-  ["Kiki", "Kiki: Entregas a domicilio"]
 ];
